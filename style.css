@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  --ink: #eef2ff;
+  --cyan: #42e8e0;
+  --pink: #ff4fa3;
+  --panel: #11182b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  overflow-x: hidden;
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Hiragino Kaku Gothic ProN", sans-serif;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(66, 232, 224, 0.12), transparent 28rem),
+    linear-gradient(145deg, #090d18, #151b31 70%, #0b1020);
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(960px, calc(100vw - 32px));
+  padding: 22px 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 32px);
+  letter-spacing: 0.08em;
+}
+
+.restart-button {
+  border: 1px solid rgba(238, 242, 255, 0.18);
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--ink);
+  background: rgba(17, 24, 43, 0.78);
+  cursor: pointer;
+}
+
+.restart-button:hover,
+.restart-button:focus-visible {
+  border-color: var(--cyan);
+  outline: none;
+}
+
+.game-wrap {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(66, 232, 224, 0.32);
+  border-radius: 12px;
+  background: #080d1d;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.hud span {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  background: rgba(8, 13, 29, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.hud strong {
+  color: var(--cyan);
+}
+
+.message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background: rgba(6, 9, 20, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.message.hidden {
+  display: none;
+}
+
+.message p {
+  margin: 0;
+  font-size: clamp(28px, 7vw, 64px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 24px rgba(66, 232, 224, 0.5);
+}
+
+.message button {
+  border: 0;
+  border-radius: 8px;
+  padding: 11px 18px;
+  color: #07121b;
+  font-weight: 900;
+  background: var(--cyan);
+  cursor: pointer;
+}
+
+.controls {
+  display: none;
+  grid-template-columns: 58px 58px 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.control-button {
+  height: 58px;
+  border: 1px solid rgba(238, 242, 255, 0.17);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--panel);
+  touch-action: none;
+  user-select: none;
+}
+
+.control-button.jump {
+  color: #091014;
+  background: var(--cyan);
+  font-weight: 900;
+}
+
+.help {
+  margin: 10px 0 0;
+  color: rgba(238, 242, 255, 0.58);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (hover: none), (max-width: 700px) {
+  .controls {
+    display: grid;
+  }
+
+  .help {
+    display: none;
+  }
+
+  .game-shell {
+    width: min(960px, calc(100vw - 20px));
+  }
+}

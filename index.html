@@ -1,11 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Runner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    ようこそ私のページへ
+  <main class="game-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">STAGE 01</p>
+        <h1>NEON RUNNER</h1>
+      </div>
+      <button id="restartButton" class="restart-button" type="button">↻ Restart</button>
+    </header>
+
+    <section class="game-wrap" aria-label="横スクロールアクションゲーム">
+      <canvas id="gameCanvas" width="960" height="540">
+        このブラウザはcanvasに対応していません。
+      </canvas>
+
+      <div class="hud" aria-live="polite">
+        <span>HP <strong id="healthText">3</strong></span>
+        <span>COIN <strong id="coinText">0 / 5</strong></span>
+      </div>
+
+      <div id="message" class="message hidden">
+        <p id="messageLabel">MISSION CLEAR</p>
+        <button id="playAgainButton" type="button">もう一度プレイ</button>
+      </div>
+    </section>
+
+    <div class="controls" aria-label="ゲーム操作">
+      <button class="control-button" type="button" data-action="left" aria-label="左へ移動">←</button>
+      <button class="control-button" type="button" data-action="right" aria-label="右へ移動">→</button>
+      <button class="control-button jump" type="button" data-action="jump" aria-label="ジャンプ">ジャンプ</button>
+    </div>
+
+    <p class="help">移動: ← → / A D　ジャンプ: Space / W / ↑</p>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
